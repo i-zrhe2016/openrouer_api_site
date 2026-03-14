@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Router Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-section">
+          <div class="brand-block">
+            <div class="brand-mark" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="brand-copy">
+              <strong>Router Chat</strong>
+              <span>OpenRouter workspace</span>
+            </div>
+          </div>
+
+          <button id="new-chat-button" class="new-chat-button" type="button">
+            <span class="new-chat-icon" aria-hidden="true">+</span>
+            <span>新建聊天</span>
+          </button>
+
+          <label class="settings-block" for="model-input">
+            <span class="settings-label">模型</span>
+            <input
+              id="model-input"
+              class="text-input"
+              type="text"
+              placeholder="openai/gpt-4o-mini"
+              spellcheck="false"
+            />
+          </label>
+        </div>
+
+        <section class="sidebar-history">
+          <div class="sidebar-history-header">
+            <span>聊天记录</span>
+            <span id="conversation-count" class="history-count">0</span>
+          </div>
+          <div id="conversation-list" class="conversation-list"></div>
+        </section>
+
+        <footer class="sidebar-footer">
+          <div class="sidebar-meta">
+            <span class="sidebar-pill">OpenRouter</span>
+            <span class="sidebar-pill">SQLite</span>
+          </div>
+        </footer>
+      </aside>
+
+      <button
+        id="sidebar-scrim"
+        class="sidebar-scrim"
+        type="button"
+        aria-label="关闭侧边栏"
+        hidden
+      ></button>
+
+      <main class="chat-layout">
+        <header class="chat-header">
+          <div class="chat-header-main">
+            <button
+              id="sidebar-toggle"
+              class="icon-button sidebar-toggle"
+              type="button"
+              aria-label="打开侧边栏"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+            <div class="chat-header-copy">
+              <p class="chat-header-kicker">Chat</p>
+              <h1 id="chat-title">新对话</h1>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <span id="api-pill" class="header-pill">OpenRouter</span>
+            <button id="delete-chat-button" class="icon-button text-button" type="button">
+              删除
+            </button>
+          </div>
+        </header>
+
+        <div id="banner" class="banner" hidden></div>
+
+        <section id="message-list" class="message-list" aria-live="polite"></section>
+
+        <form id="composer-form" class="composer-shell">
+          <div class="composer">
+            <textarea
+              id="message-input"
+              class="composer-input"
+              rows="1"
+              placeholder="给 Router Chat 发送消息"
+            ></textarea>
+            <div class="composer-footer">
+              <div class="composer-meta">
+                <span class="composer-chip">
+                  <span class="composer-chip-label">模型</span>
+                  <span id="model-chip-value">openai/gpt-4o-mini</span>
+                </span>
+                <span id="status-text" class="status-text">就绪</span>
+              </div>
+              <button id="send-button" class="send-button" type="submit" aria-label="发送消息">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12.7 3.3a1 1 0 0 0-1.4 0L4.6 10a1 1 0 1 0 1.4 1.4l4.3-4.3V20a1 1 0 1 0 2 0V7.1l4.3 4.3A1 1 0 1 0 18 10l-6.7-6.7Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <template id="empty-state-template">
+      <div class="empty-state">
+        <div class="empty-state-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <p class="empty-state-kicker">Router Chat</p>
+        <h2>今天想聊点什么？</h2>
+        <div class="suggestion-grid">
+          <button
+            class="suggestion-card"
+            type="button"
+            data-prompt="帮我总结一个产品需求文档，并输出行动清单。"
+          >
+            <strong>总结文档</strong>
+            <span>把长文档压缩成重点和待办</span>
+          </button>
+          <button
+            class="suggestion-card"
+            type="button"
+            data-prompt="帮我写一个支持 OpenRouter 的聊天网站开发计划。"
+          >
+            <strong>规划项目</strong>
+            <span>整理开发步骤、接口和部署方案</span>
+          </button>
+          <button
+            class="suggestion-card"
+            type="button"
+            data-prompt="把下面这段中文润色成专业、简洁的产品说明。"
+          >
+            <strong>润色内容</strong>
+            <span>把说明文案改得更清楚</span>
+          </button>
+          <button
+            class="suggestion-card"
+            type="button"
+            data-prompt="为一个聊天网站设计首页文案和功能卖点。"
+          >
+            <strong>生成文案</strong>
+            <span>快速得到首页标题和卖点</span>
+          </button>
+        </div>
+      </div>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
